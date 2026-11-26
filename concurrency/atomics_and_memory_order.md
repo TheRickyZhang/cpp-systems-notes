@@ -15,6 +15,9 @@ Not always lock-free, depends:
 - Straddling cache line boundary is bad, because cache coherence policy can't guarantee atomicity
 Check with is_always_lock_free
 
+std::atomic_flag
+- Basically atomic<bool>, but guaranteed to be lock free, which is beneficial because being backed by a mutex/OS lock blocks longer and is at risk of deadlock. Does not have load()/store()
+
 
 # Memory Orders
 Note that std::atomic give you atomicity, and you decide ordering.

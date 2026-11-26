@@ -2,6 +2,7 @@ Know the terminology: cache coherence is a fundamental mechanism that ensures al
 - MESI is the standard protocol.
 
 False sharing is the large performance penalty that cache coherence causes when different threads modify variables independently on the same cache line.
+- Same cost as real contention: an atomic goes from ~20ns uncontended to ~200ns when its line bounces between cores.
 
 To prevent false sharing, such as a SPSC queue, use:
 ```cpp

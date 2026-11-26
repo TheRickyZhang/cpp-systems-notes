@@ -4,4 +4,6 @@ Ideally, notes should be in markdown files, and corresponding implementation sho
 
 You should regularly check that the current organization of concepts is ideal. If you think some adjustment would improve the clarity, feel free to suggest it.
 
+Whenever you write a note entirely yourself (rather than reorganizing my own content), add it to `tocheck.md` at the repo root. Entries stay there until I say I have verified the note; remove an entry only then.
+
 
