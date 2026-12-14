@@ -1,6 +1,6 @@
 Main libraries:
-gcc/gnu lib -> libstdc++ (linux)
-llvm/clang lib -> libc++ -> (macos)
+gcc/gnu lib -> libstdc++ (linux): simplicity, ABI stability
+llvm/clang lib -> libc++ -> (macos): compactness, cleverness
 msvc -> MSVC stl -> (windows)
 
 Generally, macos has more concise structures, but gives up some performance compared to linux.

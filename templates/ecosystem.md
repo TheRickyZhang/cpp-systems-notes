@@ -9,6 +9,8 @@ Usage of `...` (can mean different things):
 SFINAE: a bit ugly, but allows deactivating template code for types that don't match.
 https://www.fluentcpp.com/2018/05/15/make-sfinae-pretty-1-what-value-sfinae-brings-to-code/
 
+`std::conditional_t`, `std::monostate`: conditional storage / return types among template instantiations.
+
 # Concepts
 
 The older way to do the equivalent of concepts was type-traits, ie templates like `std::is_default_constructible<T>` have a ::value boolean member that is either `std::true_type` or `std::false_type`, which also has an `std::is_default_constructible_v` alias.

@@ -33,12 +33,6 @@ Why have 32 named registers?
 
 Note that modern ISA's, including Intel's attempted fix, target 32 registers.
 
-# Function Inlining
-We generally prefer to inline to avoid the overhead pushing/popping from the stack, which usually requires knowledge that some registers' contents won't change.
-
-Inlining is more difficult with:
-Tail Call Elimination: 
-
 # Machine Code Layout
 Fetch will pull in a fetch block's worth of instruction (typically 32 bytes). Because we could be jumping around the current instruction, it is possible this contains instructions before the current instruction pointer.
 
@@ -68,45 +62,6 @@ Branchless binary search:
 - Still downside that there is no speculation.
 
 Instruction tables provide latency/throughput numbers (throughput often use reciprocals so more = worse)
-
-# Compilation
-
-- Static libraries can use link-time optimization, though to be safe with optimizations you can have header-only
-- Tell compiler what targets to support with -march. You can also use pragmas to just optimize a single compilation unit, or have multiversioned functions
-- -fprofile-generate -> .gcda flog data -> -fprofile-use -> ~10-20% speedup
-
-# Contract Programming / Undefined Behavior
-Example that has slightly different behavior on different platforms: right-shifting a negative integer, left-shifting by more than 31 bytes
-Can use assume() or __built_in_unreachable to indicate to compiler
-
-- Compilers often quite bad at optimizing operations that involve memory reads and writes. 
-- Use __restrict__ to indicated pointers don't overlap
-
-# Profiling
-Three techniques
-## Instrumentation
-Add timers, need some care to not add too much overhead
-
-## Statistical Profiling
-Probably the most effective (perf)
-How to read
-Pass 0: Check no context switches / CPU migrations (single core)
-Pass 1: look at runtime, cycles, instructions, and page faults. Cycles per second (hertz) and instructions per cycle (IPC) are useful
-Pass 2: Look at work breakdown (what was the outcome of micro-ops, aka uops which are the smallest hardware ops)
-- Retiring = useful work, since it is eventually "retired"
-- Bad speculation = work that was discarded                                    (always bad, ~10-20%)
-- Frontend Bound = Backend available, but frontend has no uop to provide       (increases with code size, ~5%)
-- Backend Bound = uop provided, but machine either memory bound or core bound. (might be necessary, ~20-60%)
-
-Using perf report is helpful for a breakdown, but can be a little imprecise since "now" is not a very precise concept
-
-## Program simulation
-Cachegrind = simulator, for deterministic measure of "work" for comparison
-- Replaces "interesting" instructions with software data structures that mock the hardware (20x slowdown)
-- Doesn't need code since just inspects the binary
-- Naming scheme: I = instruction, D = data, B = branch. 1 = L1, L = last level, m = miss, r = read, w = write, c = conditional
-
-LLVM-mca = Machine Code analyzer, for determining what piece of hardware (functional unit) is causing the bottleneck for a specific section of code
 
 # Accurate Performance Engineering
 - Make sure to consider your specific metrics, cold cache, existing optimizations, and hardware noise

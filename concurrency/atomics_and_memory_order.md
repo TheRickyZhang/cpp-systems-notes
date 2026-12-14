@@ -11,7 +11,7 @@ Compared to locks such as mutexes / condition variables, atomics can have less o
 
 Not always lock-free, depends:
 - Does the CPU have a hardware instruction capable of atomically operating on an object with this size/alignment?
-- Generally, aligned small objects <= 8 bytes are usually lock-free, 16 architecture-dependent
+- Generally, aligned small objects <= 8 bytes ([machine word](../performance-engineering/architecture.md#machine-word)) are usually lock-free, 16 architecture-dependent
 - Straddling cache line boundary is bad, because cache coherence policy can't guarantee atomicity
 Check with is_always_lock_free
 

@@ -1,9 +1,9 @@
 # Top-down analysis
-Profilers bucket every micro-op slot into four categories (see algorithmica-notes.md for typical percentages):
-- Retiring: useful work
-- Bad speculation: work thrown away
-- Frontend-bound: backend ready, no micro-op to give it
-- Backend-bound: core-bound (execution units) or memory-bound
+Profilers bucket every micro-op slot into four categories:
+- Retiring: useful work, since it is eventually "retired"
+- Bad speculation: work thrown away                                         (always bad, ~10-20%)
+- Frontend-bound: backend ready, no micro-op to give it                     (increases with code size, ~5%)
+- Backend-bound: core-bound (execution units) or memory-bound               (might be necessary, ~20-60%)
 
 ## Frontend
 Instructions are bytes in the executable's memory, in DRAM.

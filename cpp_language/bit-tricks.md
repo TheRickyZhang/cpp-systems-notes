@@ -18,3 +18,11 @@ __builtin_ctz(x)         // count trailing zeroes
 
 ```
 
+`<bit>` (C++20, unsigned only), use more often:
+```cpp
+std::has_single_bit(x) // power of two
+std::popcount(x)
+std::bit_ceil(x)       // 1 << bit_width(x - 1); 1 << bit_width(x) overshoots when x is a power of two
+std::bit_floor(x)      // 1 << (bit_width(x) - 1); bit_floor(x) <= x <= bit_ceil(x)
+```
+
