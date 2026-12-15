@@ -1,5 +1,3 @@
-
-
 # Statement
 Implement a set class that supports insert, erase, and get random element in O(1) average time:
 
