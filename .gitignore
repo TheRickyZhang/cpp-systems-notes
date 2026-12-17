@@ -1,3 +1,11 @@
 OverTheWire/**/*.sshkey
 OverTheWire/**/*.private
 private/
+
+/OverTheWire/leviathanGame/bookmarks.html
+/performance-engineering/matrix-transpose
+/performance-engineering/test
+/stdlib/strcopy
+/system_design/main
+perf.data
+perf.data.old

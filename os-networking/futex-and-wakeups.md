@@ -90,3 +90,8 @@ B wakes    exchange(2) returns 0              state = 2   B holds
 B unlock   exchange(0) returns 2              state = 0   wakes nobody
 ```
 
+## Mutex vs spinlock
+Sleeping costs two context switches (~µs each). Spin ([spinlock.cpp](../concurrency/spinlock.cpp)) only when the wait is shorter than that and the holder is sure to be running: a critical section of a few instructions, threads pinned to their own cores.
+- If the holder is preempted, every spinner burns its whole timeslice
+- Adaptive mutex: spin briefly, then `futex_wait`
+

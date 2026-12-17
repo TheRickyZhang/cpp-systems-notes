@@ -1,6 +1,10 @@
 1. Processes & threads
 process vs thread, address spaces, fork, exec, clone, thread creation, process states
 
+Threads vs processes is a choice about sharing, not parallelism: both spread across cores.
+- Threads: one address space, so any pointer works. Ex gateway and engine share the queue and pool, and live and die together.
+- Processes: fault isolation, but shared memory is offsets only ([signals-and-ipc.md](signals-and-ipc.md))
+
 Different across everything:
 - Program counter, stack pointer, registers
 - Scheduling priority (own nice value, scheduling class)

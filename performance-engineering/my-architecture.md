@@ -106,11 +106,6 @@ We can also bit-pack pointers
 Remember: there are # bytes / 64 blocks. There are block / N-way associativity slots.
 We have tag, index, offset as part of the address. Since offset always 6 bits, to get "basis reduction", take power - 6, for instance jumps of 1024 bytes will reduce our effective slots used by 2^(10-6) = 2^4.
 
-# Memory Paging
-- Default page size is 4KB
-- Huge pages can be set with always, never, or madvise
-- In general enabling huge pages is a good idea for any sort of sparse reads
-
 AoS/SoA: Complicated cache associativity effect
 
 # Intrinsics and Vector Types

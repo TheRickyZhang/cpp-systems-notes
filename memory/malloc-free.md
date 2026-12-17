@@ -16,6 +16,22 @@ mmap = ask kernel for virtual address anywhere in the unused region
 - used for larger allocations
 - expensive syscall
 
-Preallocate, since memory allocation has a variable cost, since it potentially involves searching through free lists, syscalls, page faults on first touch, and lock contention
+Preallocate, since memory allocation has a variable cost, since it potentially involves searching through free lists, syscalls, page faults on first touch, and lock contention. Preallocating alone still faults: [pre-touch](../os-networking/virtual-to-physical-page.md#pre-touching).
 
 Returned pointer is always 16-byte aligned.
+
+# free
+- A header just before the pointer stores the chunk size, so free(p) needs no size
+- Chunk goes back to the thread cache / bins for reuse, merging with free neighbors
+- Rarely returned to the kernel: only a free top of the heap (trim) or an mmapped chunk (munmap). So RSS stays high after free.
+
+# Stack vs heap
+```
+            Stack                            Heap
+Allocate    move the stack pointer           malloc path above
+Lifetime    until the function returns       until free
+Size        fixed limit (8MB default)        virtual address space
+Threads     one each                         shared, hence arenas / thread caches
+Locality    top is always in cache           wherever the allocator put it
+```
+Stack frames: [function-calls-and-tail-optimization.md](../performance-engineering/function-calls-and-tail-optimization.md#what-needs-a-stack-slot).

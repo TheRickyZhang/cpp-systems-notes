@@ -31,3 +31,16 @@ Exclusive wrappers call `lock()`, shared ones call `lock_shared()`, so which wra
 | `scoped_lock` (C++17) | exclusive | both | `M&` each | Locks many at once, deadlock-free. Replaces `lock_guard` |
 | `unique_lock` | exclusive | both | `M*`, `bool owns` | Unlock/relock, defer, movable |
 | `shared_lock` | shared | `shared_mutex` only | `M*`, `bool owns` | Shared-mode `unique_lock` |
+
+## Deadlock
+Needs all four conditions (Coffman); break any one to prevent it.
+
+```
+Condition           Meaning                                Break it with
+Mutual exclusion    one holder at a time                   lock-free / immutable data
+Hold and wait       hold one lock, wait for another        take all locks at once (scoped_lock)
+No preemption       a lock can't be taken away             try_lock, release everything on failure
+Circular wait       A waits on B, B waits on A             global lock order
+```
+
+`scoped_lock(a, b)` calls `std::lock`: lock one, `try_lock` the rest, on failure release all and retry. So argument order doesn't matter.

@@ -1,4 +1,5 @@
 To have shared memory, use mmap(). Just costs cache coherence.
+- Each process maps the same frames at a different address, so store offsets, not pointers, in flat structs: nothing that owns heap storage, nothing with a vtable
 - To detect, spin on sequence number in shared region
 ```cpp
 struct SpscRing { // Typically use case for shared memory is having readers / writers

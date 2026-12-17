@@ -1,3 +1,9 @@
+# Concurrent vs parallel
+- Concurrent: tasks in progress over the same stretch, possibly taking turns on one core
+- Parallel: running at the same instant, on different cores
+
+Threads share memory, not a core: the scheduler spreads them across cores. Locks are still needed on one core, since OS threads are preempted anywhere.
+
 Key question:
 How do you make multi-threaded systems deterministic?
 

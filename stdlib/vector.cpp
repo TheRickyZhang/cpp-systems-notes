@@ -2,6 +2,10 @@
 #include <memory>
 using namespace std;
 
+// Invalidation of iterators, pointers, references:
+//   reallocation (push_back at capacity, reserve, growing resize): all
+//   insert / erase without reallocation: at and after the position
+//   push_back within capacity: only end()
 template <class T> class Vector {
 public:
   Vector() {}
@@ -98,6 +102,8 @@ private:
     cap = 0;
   }
 
+  // Doubling makes push_back amortized O(1): n pushes move 1 + 2 + 4 + ... + n < 2n elements.
+  // Growing by a constant would move O(n^2).
   void grow() {
     if (cap > std::numeric_limits<std::size_t>::max() / 2) {
       throw std::length_error("Vector capacity overflow");

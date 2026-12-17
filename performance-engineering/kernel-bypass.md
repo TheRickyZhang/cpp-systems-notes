@@ -81,7 +81,7 @@ Where the logic runs: software → FPGA. Only for the simplest, most time-critic
 Horizontal (make it predictable): two habits.
 
 Isolate: dedicated cores, pinned threads, busy-polling, no interrupts, C-states off.
-Pre-allocate: no malloc, no page faults, no syscalls, no locks after startup.
+Pre-allocate and [pre-touch](../os-networking/virtual-to-physical-page.md#pre-touching): no malloc, no page faults, no syscalls, no locks after startup.
 
 ## Types of Kernel Bypass
 - Solarflare ef_vi / Generic DPDK: Raw userspace NIC access for market data
