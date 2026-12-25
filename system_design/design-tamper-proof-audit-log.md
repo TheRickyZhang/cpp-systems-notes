@@ -5,4 +5,3 @@ Create a hash-chained log with redactable fields to prevent malicious users from
 
 Has some aspects of cryptography, salting, hashing, etc.
 
-

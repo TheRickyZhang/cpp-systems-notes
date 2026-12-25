@@ -3,12 +3,6 @@ Design a computation graph (spreadsheet)
 - setCell stores something in a cell, which can include references to other cells
 - getCell evaluates the cell
 
-Another framing:
-Design a Computation Graph
-
-Make sure not to go through the observations too fast!
-
-
 ## Initial clarifications:
 Size supported?
 Distribution of get/set calls?

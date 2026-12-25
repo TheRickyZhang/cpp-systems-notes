@@ -1,6 +1,5 @@
 Risk Management System
 
-
 Implement real-time risk management for multi-strategy trading.
 
 Checks: Position limits, concentration risk, Greeks limits (options), notional limits, correlation risk, liquidity risk.
